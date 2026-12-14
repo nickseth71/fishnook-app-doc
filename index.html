@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FishNook — Recharge Monthly Progression</title>
+<meta name="description" content="Knowledge transfer for the FishNook Recharge Monthly Progression app.">
+<style>
+
+  :root {
+    --ink: #1c1917;
+    --muted: #57534e;
+    --line: #e7e0d6;
+    --paper: #f7f4ee;
+    --card: #fffdf9;
+    --teal: #0f3d4c;
+    --chip: #e7f0f3;
+    --code: #f3eee6;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    color: var(--ink);
+    background: var(--paper);
+    font: 17px/1.6 "Segoe UI", "Helvetica Neue", sans-serif;
+  }
+  .layout {
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr);
+    min-height: 100vh;
+  }
+  nav {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow: auto;
+    padding: 28px 18px 40px;
+    background: var(--teal);
+    color: #f4f7f8;
+  }
+  nav .brand {
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #b7d4dc;
+    margin: 0 8px 14px;
+  }
+  nav .brand strong {
+    display: block;
+    color: white;
+    font-size: 16px;
+    letter-spacing: 0;
+    text-transform: none;
+    margin-top: 4px;
+  }
+  nav a {
+    display: block;
+    color: #e6f2f5;
+    text-decoration: none;
+    font-size: 14px;
+    line-height: 1.35;
+    padding: 8px 10px;
+    border-radius: 8px;
+  }
+  nav a:hover { background: rgba(255,255,255,0.1); }
+  nav .group { margin: 18px 10px 4px; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #8fb8c4; }
+  main { padding: 36px 28px 80px; }
+  article {
+    max-width: 820px;
+    margin: 0 auto;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 8px 40px 56px;
+  }
+  header.hero { max-width: 820px; margin: 0 auto 18px; }
+  header.hero p { margin: 6px 0; color: var(--muted); }
+  h1 { font-size: 34px; line-height: 1.2; margin: 0 0 8px; letter-spacing: -0.02em; }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .meta a, .meta span {
+    background: var(--chip);
+    color: var(--teal);
+    text-decoration: none;
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 13px;
+  }
+  h2 {
+    font-size: 26px;
+    line-height: 1.25;
+    margin: 42px 0 12px;
+    padding-top: 18px;
+    color: var(--teal);
+    border-top: 1px solid var(--line);
+  }
+  h3 { font-size: 18px; margin: 26px 0 8px; }
+  p { margin: 0 0 12px; }
+  ul, ol { margin: 0 0 14px; padding-left: 1.3em; }
+  li { margin: 4px 0; }
+  code {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.88em;
+    background: var(--code);
+    padding: 1px 5px;
+    border-radius: 4px;
+  }
+  .codeblock, .diagram {
+    margin: 0 0 16px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: auto;
+    background: #fbf8f3;
+  }
+  .codelabel {
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 8px 12px 0;
+  }
+  pre {
+    margin: 0;
+    padding: 12px 14px 14px;
+    font: 13px/1.5 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    white-space: pre;
+  }
+  .diagram { background: white; padding: 8px; }
+  .diagram pre.mermaid { background: transparent; text-align: center; }
+  .tablewrap { overflow-x: auto; margin: 0 0 16px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14.5px; line-height: 1.45; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+  th { background: var(--teal); color: white; font-weight: 600; }
+  tr:nth-child(even) td { background: #faf7f2; }
+  @media (max-width: 860px) {
+    .layout { display: block; }
+    nav {
+      position: sticky; top: 0; height: auto; z-index: 2;
+      display: flex; gap: 6px; overflow-x: auto; padding: 10px;
+    }
+    nav .brand { display: none; }
+    nav a { white-space: nowrap; background: rgba(255,255,255,0.08); font-size: 13px; }
+    main { padding: 16px 12px 48px; }
+    article { padding: 8px 16px 36px; }
+    h1 { font-size: 28px; }
+  }
+
+</style>
+</head>
+<body>
+<div class="layout">
+  <nav>
+    <p class="brand">FishNook<strong>App handover</strong></p>
+    <div class="group">Overview</div>
+    <a href="#1-what-the-app-is">What the app is</a>
+    <a href="#2-the-problem-it-solves">The problem</a>
+    <a href="#3-where-everything-lives">Where it lives</a>
+    <div class="group">Hosting</div>
+    <a href="#4-github">GitHub</a>
+    <a href="#5-render">Render</a>
+    <a href="#6-mongodb">MongoDB</a>
+    <div class="group">Setup</div>
+    <a href="#7-shopify-app">Shopify app</a>
+    <a href="#8-environment-variables">Environment variables</a>
+    <a href="#9-how-staff-set-the-app-up">Staff setup</a>
+    <div class="group">How it runs</div>
+    <a href="#10-monthly-rules-how-matching-works">Monthly rules</a>
+    <a href="#11-recharge-webhook-the-full-path">Recharge webhooks</a>
+    <a href="#12-out-of-stock-skip-the-full-path">Out-of-stock skip</a>
+    <div class="group">Reference</div>
+    <a href="#13-code-map">Code map</a>
+    <a href="#14-what-to-watch-in-production">Production checks</a>
+    <a href="#15-local-development">Local development</a>
+    <a href="#16-short-version">Short version</a>
+  </nav>
+  <main>
+    <header class="hero">
+      <h1>Recharge Monthly Progression</h1>
+      <p>How the FishNook app is built, where it runs, and what happens when Recharge sends a webhook.</p>
+      <div class="meta">
+        <a href="https://shopfishnook-rc.onrender.com">Live app</a>
+        <a href="https://github.com/FishNook-Ltd/recharge-monthly-progression">GitHub</a>
+        <span>MongoDB · jarad-recharge-db</span>
+        <span>14 December 2026</span>
+      </div>
+    </header>
+    <article>
+<p><strong>App name:</strong> Recharge Monthly Progression</p>
+<p><strong>Live URL:</strong> https://shopfishnook-rc.onrender.com</p>
+<p><strong>GitHub:</strong> https://github.com/FishNook-Ltd/recharge-monthly-progression</p>
+<p><strong>Live branch:</strong> <code>main</code></p>
+<p><strong>Database:</strong> MongoDB Atlas, database <code>jarad-recharge-db</code> on cluster <code>fishnookdb</code></p>
+<p><strong>Audience:</strong> FishNook client handover</p>
+<p><strong>Date:</strong> 14 December 2026</p>
+<p>This document explains what the app does, where it runs, how a request moves through the code, and how a change gets from a laptop to the live store. Flowcharts are Mermaid. GitHub and most Markdown viewers render them as diagrams.</p>
+<p>API keys, the Mongo password, and the Shopify secret are not in this file. They live in Render environment settings and in the local <code>.env</code> file. Git ignores <code>.env</code>.</p>
+<h2 id="1-what-the-app-is">1. What the app is</h2>
+<p>This is a Shopify embedded admin app. Staff open it inside Shopify Admin. It is not a customer-facing storefront page.</p>
+<p>It does two jobs for Recharge subscriptions.</p>
+<p><strong>1. Monthly product progression (the swap).</strong> Each billing month can have rules: if the customer is currently on product A, B, or C, change the subscription to product D. The month comes from the next charge date, not from how many orders they have already received. If someone skips March and April, the May charge still gets the May product.</p>
+<p><strong>2. Out-of-stock skip (OOS).</strong> When a charge is coming up, the app asks Shopify whether each subscription line has enough inventory. If a line is truly out of stock, the app skips that item on the Recharge charge and sends one Klaviyo event so a Klaviyo flow can email the customer.</p>
+<p>Those two jobs are independent. A swap does not depend on stock. A stock skip does not depend on the monthly rules.</p>
+<h2 id="2-the-problem-it-solves">2. The problem it solves</h2>
+<p>Recharge moves the next billing date when a customer skips. It does not move the product forward to match the new calendar month.</p>
+<div class="tablewrap"><table><thead><tr><th>What happened</th><th>What the customer should get</th><th>What Recharge does alone</th></tr></thead><tbody><tr><td>Customer is on the March box</td><td>March product</td><td>March product</td></tr><tr><td>Customer skips March and April</td><td>May product on the May charge</td><td>Still the March product, billed in May</td></tr></tbody></table></div>
+<p>This app listens to Recharge, reads the charge date, looks up the published May rule, and updates the subscription product in Recharge before the charge bills.</p>
+<h2 id="3-where-everything-lives">3. Where everything lives</h2>
+<div class="diagram"><pre class="mermaid">flowchart LR
+  Staff[&quot;Shopify Admin staff&quot;] --&gt; App[&quot;Render web service&quot;]
+  App --&gt; Mongo[&quot;MongoDB Atlas jarad-recharge-db&quot;]
+  Recharge[&quot;Recharge&quot;] --&gt;|&quot;webhooks&quot;| App
+  App --&gt;|&quot;REST API 2021-11&quot;| Recharge
+  App --&gt;|&quot;Admin GraphQL inventory&quot;| Shopify[&quot;Shopify&quot;]
+  App --&gt;|&quot;Events API&quot;| Klaviyo[&quot;Klaviyo&quot;]
+  GitHub[&quot;GitHub main branch&quot;] --&gt;|&quot;Docker build&quot;| App</pre></div>
+<div class="tablewrap"><table><thead><tr><th>Piece</th><th>What it is</th><th>Where</th></tr></thead><tbody><tr><td>Source code</td><td>The app</td><td>GitHub repo <code>FishNook-Ltd/recharge-monthly-progression</code>, branch <code>main</code></td></tr><tr><td>Running server</td><td>Node.js app in a Docker container</td><td>Render, public URL <code>https://shopfishnook-rc.onrender.com</code></td></tr><tr><td>Database</td><td>Settings, rules, logs, webhook jobs</td><td>MongoDB Atlas cluster <code>fishnookdb</code>, database <code>jarad-recharge-db</code></td></tr><tr><td>Store login</td><td>Shopify OAuth session</td><td>Mongo <code>Session</code> collection</td></tr><tr><td>Subscriptions</td><td>Charges and product swaps</td><td>Recharge</td></tr><tr><td>Inventory</td><td>Stock numbers for the OOS check</td><td>Shopify Admin GraphQL</td></tr><tr><td>Customer email</td><td>OOS notification</td><td>Klaviyo event. A Flow in Klaviyo sends the email.</td></tr></tbody></table></div>
+<p>There is no <code>render.yaml</code> in the repo. The Render service was created in the Render dashboard and pointed at this GitHub repo. The build uses the <code>Dockerfile</code> in the repo root.</p>
+<h2 id="4-github">4. GitHub</h2>
+<div class="tablewrap"><table><thead><tr><th>Item</th><th>Value</th></tr></thead><tbody><tr><td>Remote</td><td><code>https://github.com/FishNook-Ltd/recharge-monthly-progression.git</code></td></tr><tr><td>Default branch</td><td><code>main</code></td></tr><tr><td>Latest commit on <code>main</code> at handover</td><td><code>adba68d</code> — <code>changes-latest</code></td></tr></tbody></table></div>
+<p><strong>What is in git</strong></p>
+<ul><li>Application code under <code>app/</code></li><li>Database schema in <code>prisma/schema.prisma</code></li><li>Shopify app config: <code>shopify.app.toml</code> and <code>shopify.app.recharge-monthly-progression.toml</code></li><li><code>Dockerfile</code> (how Render builds and starts the server)</li><li><code>package.json</code> (scripts and dependencies)</li></ul>
+<p><strong>What is not in git</strong> (<code>.gitignore</code>)</p>
+<ul><li><code>.env</code> and <code>.env.*</code> — local secrets</li><li><code>node_modules/</code></li><li><code>build/</code> — compiled app. Render builds this inside Docker.</li><li><code>.shopify/</code> — local Shopify CLI state</li></ul>
+<p><strong>How a code change is shipped</strong></p>
+<div class="diagram"><pre class="mermaid">flowchart TD
+  Edit[&quot;Edit code on a machine&quot;] --&gt; Commit[&quot;Commit on branch main&quot;]
+  Commit --&gt; Push[&quot;git push origin main&quot;]
+  Push --&gt; Render[&quot;Render pulls GitHub and runs Docker build&quot;]
+  Render --&gt; Image[&quot;Dockerfile: npm ci, then npm run build&quot;]
+  Image --&gt; Start[&quot;Container start: prisma db push, then serve the app&quot;]
+  Start --&gt; Live[&quot;shopfishnook-rc.onrender.com is the new version&quot;]</pre></div>
+<ol><li>Change the code.</li><li>Commit and push to <code>main</code> on GitHub.</li><li>Render rebuilds the Docker image from the <code>Dockerfile</code>.</li><li>On every container start the app runs <code>prisma db push</code>, which updates Mongo collections to match <code>prisma/schema.prisma</code>, then starts the web server.</li></ol>
+<p>Render environment variables are set in the Render dashboard, not in the GitHub repo. Pushing code does not change those secrets.</p>
+<h2 id="5-render">5. Render</h2>
+<div class="tablewrap"><table><thead><tr><th>Item</th><th>Value</th></tr></thead><tbody><tr><td>Public URL</td><td><code>https://shopfishnook-rc.onrender.com</code></td></tr><tr><td>This URL is also</td><td><code>SHOPIFY_APP_URL</code> and the Shopify app <code>application_url</code></td></tr><tr><td>Process</td><td>Docker</td></tr><tr><td>Port</td><td><code>3000</code> (<code>EXPOSE 3000</code> in the Dockerfile)</td></tr><tr><td>Start command</td><td><code>npm run docker-start</code></td></tr></tbody></table></div>
+<p><code>docker-start</code> runs two steps:</p>
+<ol><li><code>npm run setup</code> runs <code>prisma generate</code> and <code>prisma db push</code> (sync Mongo with the schema).</li><li><code>npm run start</code> runs <code>react-router-serve ./build/server/index.js</code> (the production server).</li></ol>
+<p><strong>Dockerfile, in order</strong></p>
+<ol><li>Base image <code>node:20-alpine</code>, install OpenSSL (Prisma needs it).</li><li><code>npm ci --omit=dev</code> from <code>package.json</code> and the lockfile.</li><li>Copy the rest of the repo.</li><li><code>npm run build</code> (<code>react-router build</code>) creates <code>build/</code>.</li><li>On boot, <code>docker-start</code> as above.</li></ol>
+<p><strong>Why the URL matters</strong></p>
+<p>Recharge webhooks are registered to:</p>
+<p><code>https://shopfishnook-rc.onrender.com/webhooks/recharge</code></p>
+<p>Shopify OAuth returns to:</p>
+<p><code>https://shopfishnook-rc.onrender.com/api/auth</code></p>
+<p>If the Render URL changes, both the Shopify app config and the Recharge webhook address must be updated. Then the Recharge key must be saved again in Settings so webhooks are re-registered.</p>
+<h2 id="6-mongodb">6. MongoDB</h2>
+<div class="tablewrap"><table><thead><tr><th>Item</th><th>Value</th></tr></thead><tbody><tr><td>Provider</td><td>MongoDB Atlas</td></tr><tr><td>Cluster host</td><td><code>fishnookdb.eaikkoa.mongodb.net</code></td></tr><tr><td>Database name</td><td><code>jarad-recharge-db</code></td></tr><tr><td>How the app connects</td><td>Environment variable <code>DB_URI</code></td></tr><tr><td>ORM</td><td>Prisma (<code>provider = &quot;mongodb&quot;</code> in <code>prisma/schema.prisma</code>)</td></tr><tr><td>Client code</td><td><code>app/db.server.js</code> creates one <code>PrismaClient</code></td></tr></tbody></table></div>
+<p>The password is only inside <code>DB_URI</code> on Render and in the local <code>.env</code>. It is not committed.</p>
+<p><strong>Collections (Prisma models)</strong></p>
+<div class="tablewrap"><table><thead><tr><th>Model</th><th>What it stores</th></tr></thead><tbody><tr><td><code>Session</code></td><td>Shopify staff login: access token, shop domain, scopes. Required for the app to call Shopify.</td></tr><tr><td><code>ShopSettings</code></td><td>One row per shop: Recharge API key, Recharge client secret, webhook id, draft and published mapping ids, stock-skip switches, Klaviyo key, portal URL.</td></tr><tr><td><code>MappingConfig</code></td><td>A full 12-month rule set. One draft tree and one published copy.</td></tr><tr><td><code>MonthlyMapping</code></td><td>One month (1–12) inside a config. Can be enabled or disabled.</td></tr><tr><td><code>MappingRule</code></td><td>One rule: priority, target product and variant, enabled flag.</td></tr><tr><td><code>MappingRuleSource</code></td><td>Products or variants that match this rule.</td></tr><tr><td><code>ProgressionRun</code></td><td>Every swap attempt: updated, unchanged, or skipped, with from and to products.</td></tr><tr><td><code>StockSkipRun</code></td><td>Every OOS decision: skipped, excluded, inventory unknown, bundle protected, error, or Klaviyo failed. In-stock lines are not stored.</td></tr><tr><td><code>StockSkipExclusion</code></td><td>Products that must never be auto-skipped.</td></tr><tr><td><code>ActivityLog</code></td><td>Staff actions: connect Recharge, publish, save a rule, and similar.</td></tr><tr><td><code>RechargeWebhookJob</code></td><td>Durable queue of Recharge webhooks. Kept 30 days after done or failed.</td></tr></tbody></table></div>
+<div class="diagram"><pre class="mermaid">erDiagram
+  ShopSettings ||--o| MappingConfig : draftConfigId
+  ShopSettings ||--o| MappingConfig : publishedConfigId
+  MappingConfig ||--|{ MonthlyMapping : months
+  MonthlyMapping ||--|{ MappingRule : rules
+  MappingRule ||--|{ MappingRuleSource : sources
+  ShopSettings ||--o{ ProgressionRun : shop
+  ShopSettings ||--o{ StockSkipRun : shop
+  ShopSettings ||--o{ StockSkipExclusion : shop
+  ShopSettings ||--o{ ActivityLog : shop
+  ShopSettings ||--o{ RechargeWebhookJob : shop</pre></div>
+<p>Draft and published are two separate config trees. Editing rules changes the draft. Customers are updated from the published tree, unless test tools are on and &quot;use draft mappings&quot; is enabled.</p>
+<p>Publishing (<code>publishDraftConfig</code> in <code>app/services/mapping.server.js</code>):</p>
+<ol><li>Validates every rule in the draft.</li><li>Deletes the old published config.</li><li>Clones the draft into a new published config.</li><li>Points <code>ShopSettings.publishedConfigId</code> at the new copy and increments <code>publishedVersion</code>.</li></ol>
+<h2 id="7-shopify-app">7. Shopify app</h2>
+<p>The app is embedded. Staff stay inside Shopify Admin.</p>
+<div class="tablewrap"><table><thead><tr><th>Item</th><th>Value</th></tr></thead><tbody><tr><td>Display name in the live config</td><td>Recharge Monthly Progression</td></tr><tr><td>Config file that matches the live API key</td><td><code>shopify.app.recharge-monthly-progression.toml</code></td></tr><tr><td>Client ID (public)</td><td><code>b99f1ee5932cb688df4c432e691278d8</code></td></tr><tr><td>Scopes the app is built for</td><td><code>read_products</code>, <code>write_products</code>, <code>read_inventory</code></td></tr><tr><td>Shopify API version in code</td><td>October 2025 (<code>ApiVersion.October25</code> in <code>app/shopify.server.js</code>)</td></tr><tr><td>Webhook API version in toml</td><td><code>2026-10</code></td></tr><tr><td>Session storage</td><td>Prisma, Mongo <code>Session</code> collection</td></tr></tbody></table></div>
+<p>There is a second file, <code>shopify.app.toml</code>, with a different client id (<code>be90225613a6717ca956f5b680cfa135</code>) and the internal name <code>recharge-monthly-progression</code>. The running server uses whatever <code>SHOPIFY_API_KEY</code> is set to in the environment. The current local <code>.env</code> key matches <code>shopify.app.recharge-monthly-progression.toml</code>.</p>
+<p><strong>Shopify webhooks the app handles</strong></p>
+<div class="tablewrap"><table><thead><tr><th>Path</th><th>Topic</th><th>What the code does</th></tr></thead><tbody><tr><td><code>/webhooks/app/uninstalled</code></td><td><code>app/uninstalled</code></td><td>Deletes Shopify sessions for that shop</td></tr><tr><td><code>/webhooks/app/scopes_update</code></td><td><code>app/scopes_update</code></td><td>Shopify standard scope-update handler</td></tr></tbody></table></div>
+<p><code>read_inventory</code> is required for the OOS check. The Render <code>SCOPES</code> value should be:</p>
+<p><code>read_products,write_products,read_inventory</code></p>
+<p><strong>Admin screens</strong> (left nav in <code>app/routes/app.jsx</code>)</p>
+<div class="tablewrap"><table><thead><tr><th>Screen</th><th>URL</th><th>Purpose</th></tr></thead><tbody><tr><td>Dashboard</td><td><code>/app</code></td><td>Setup checklist, month grid, whether a publish is waiting</td></tr><tr><td>Analytics</td><td><code>/app/analytics</code></td><td>Swap and stock stats. Hidden unless <code>ENABLE_ANALYTICS_PAGE=true</code></td></tr><tr><td>Monthly mappings</td><td><code>/app/mappings</code></td><td>12-month calendar and publish</td></tr><tr><td>One month</td><td><code>/app/mappings/:month</code></td><td>Add and edit rules for that month</td></tr><tr><td>Stock exclusions</td><td><code>/app/stock-exclusions</code></td><td>Products the OOS job must never skip</td></tr><tr><td>How rules work</td><td><code>/app/guide</code></td><td>In-app explanation for staff</td></tr><tr><td>Settings</td><td><code>/app/settings</code></td><td>Recharge keys, webhook registration, stock-skip, Klaviyo, optional test runner</td></tr><tr><td>Activity</td><td><code>/app/activity</code></td><td>Redirects back to the dashboard</td></tr></tbody></table></div>
+<p>Login and install go through Shopify OAuth (<code>/auth</code>, <code>/api/auth</code>), implemented by <code>@shopify/shopify-app-react-router</code>.</p>
+<h2 id="8-environment-variables">8. Environment variables</h2>
+<p>Set these on Render. Locally they sit in <code>.env</code>. Never commit that file.</p>
+<div class="tablewrap"><table><thead><tr><th>Variable</th><th>Required</th><th>What it does</th></tr></thead><tbody><tr><td><code>DB_URI</code></td><td>Yes</td><td>Mongo connection string for database <code>jarad-recharge-db</code></td></tr><tr><td><code>SHOPIFY_API_KEY</code></td><td>Yes</td><td>Shopify app client id</td></tr><tr><td><code>SHOPIFY_API_SECRET</code></td><td>Yes</td><td>Shopify app secret</td></tr><tr><td><code>SCOPES</code></td><td>Yes</td><td><code>read_products,write_products,read_inventory</code></td></tr><tr><td><code>SHOPIFY_APP_URL</code></td><td>Yes</td><td><code>https://shopfishnook-rc.onrender.com</code>. Used when registering Recharge webhooks.</td></tr><tr><td><code>NODE_ENV</code></td><td>Yes in production</td><td><code>production</code></td></tr><tr><td><code>ENABLE_PROGRESSION_TEST_TOOLS</code></td><td>No</td><td><code>true</code> shows the Settings test runner. That runner writes real Recharge subscription updates. Leave it off on a store you do not want staff to experiment on.</td></tr><tr><td><code>ENABLE_ANALYTICS_PAGE</code></td><td>No</td><td><code>true</code> shows Analytics in the nav. Off by default.</td></tr><tr><td><code>PROGRESSION_STATUS_TOKEN</code></td><td>No</td><td>If set, <code>GET /api/progression-status</code> requires <code>token</code> to match.</td></tr><tr><td><code>WEBHOOK_PROCESS_MAX_CONCURRENT</code></td><td>No</td><td>How many webhook jobs run at once. Default <code>1</code>.</td></tr><tr><td><code>WEBHOOK_JOB_MAX_ATTEMPTS</code></td><td>No</td><td>Retries before a job is marked failed. Default <code>8</code>.</td></tr><tr><td><code>WEBHOOK_JOB_STALE_MS</code></td><td>No</td><td>A job stuck in <code>processing</code> longer than this returns to <code>pending</code>. Default 10 minutes.</td></tr><tr><td><code>WEBHOOK_JOB_KEEP_MS</code></td><td>No</td><td>Done and failed jobs older than this are deleted. Default 30 days.</td></tr><tr><td><code>RECHARGE_MAX_CONCURRENT</code></td><td>No</td><td>Parallel Recharge HTTP calls. Default <code>2</code>.</td></tr><tr><td><code>RECHARGE_MIN_GAP_MS</code></td><td>No</td><td>Minimum gap between Recharge calls. Default <code>300</code>.</td></tr><tr><td><code>STOCK_SKIP_MAX_CONCURRENT</code></td><td>No</td><td>Parallel in-memory OOS jobs. Default <code>1</code>. The live path awaits OOS inside the durable webhook worker.</td></tr><tr><td><code>STOCK_SKIP_ON_CREATED_WITHIN_DAYS</code></td><td>No</td><td>On <code>subscription/created</code>, OOS runs only if the first charge is within this many days. Default <code>7</code>.</td></tr></tbody></table></div>
+<p>Recharge API key, Recharge client secret, Klaviyo private key, stock-skip on/off, test email, and customer portal URL are not env vars. Staff save them in the app. They are stored on <code>ShopSettings</code> in Mongo.</p>
+<h2 id="9-how-staff-set-the-app-up">9. How staff set the app up</h2>
+<div class="diagram"><pre class="mermaid">flowchart TD
+  Install[&quot;Install app on the Shopify store&quot;] --&gt; Settings[&quot;Settings: paste Recharge API token and API client secret&quot;]
+  Settings --&gt; Verify[&quot;App calls Recharge GET /store to verify the token&quot;]
+  Verify --&gt; Register[&quot;App registers 5 webhooks to /webhooks/recharge&quot;]
+  Register --&gt; Rules[&quot;Monthly mappings: add rules per month&quot;]
+  Rules --&gt; Publish[&quot;Publish changes&quot;]
+  Publish --&gt; Live[&quot;Next Recharge webhook uses the published rules&quot;]
+  Settings --&gt; OOS[&quot;Settings: stock skip and Klaviyo&quot;]
+  OOS --&gt; Exclude[&quot;Stock exclusions: products that must never auto-skip&quot;]</pre></div>
+<p>Saving the Recharge key (<code>save_recharge_key</code> in <code>app/routes/app.settings.jsx</code>) does all of this:</p>
+<ol><li>Requires both the API access token and the API client secret.</li><li>Calls Recharge <code>GET /store</code>. A bad token is rejected before anything is saved.</li><li>Registers these topics if they are not already registered to this app URL:</li></ol>
+<p>- <code>charge/upcoming</code> - <code>subscription/created</code> - <code>subscription/skipped</code> - <code>subscription/unskipped</code> - <code>subscription/updated</code></p>
+<ol><li>Saves the token, the client secret, and the <code>charge/upcoming</code> webhook id on <code>ShopSettings</code>.</li></ol>
+<p>The client secret is used only to verify the header <code>X-Recharge-Hmac-Sha256</code>. It is not the access token. Recharge signs the body as SHA-256 of client secret plus the raw body, hex encoded (<code>verifyRechargeWebhookSignature</code> in <code>app/services/recharge.server.js</code>). This matches Recharge&#x27;s public webhook docs.</p>
+<h2 id="10-monthly-rules-how-matching-works">10. Monthly rules — how matching works</h2>
+<p>Code: <code>app/services/progression-logic.server.js</code> and <code>app/services/progression.server.js</code>.</p>
+<p><strong>Billing month</strong> is the UTC month of the billing date, 1 through 12.</p>
+<p>For a charge webhook the date is the first of: <code>scheduled_at</code>, <code>scheduled_at_local</code>, <code>process_at</code>, <code>created_at</code>.</p>
+<p>For a subscription webhook the app ignores the date in the webhook body and reads <code>next_charge_scheduled_at</code> from a fresh <code>GET /subscriptions/{id}</code>.</p>
+<p><strong>Which rules run</strong></p>
+<ul><li>Enabled rules only.</li><li>Sorted by <code>priority</code> ascending. Priority 0 runs before priority 10.</li><li>Same priority: the older rule runs first.</li><li>A rule matches when any one source matches the subscription&#x27;s current product or variant.</li><li>Variant-level source matches <code>external_variant_id</code>.</li><li>Product-level source matches <code>external_product_id</code>.</li><li>The first match wins. Later rules are not checked.</li></ul>
+<p><strong>When it writes to Recharge</strong></p>
+<p><code>needsUpdate</code> compares the subscription&#x27;s current Shopify product and variant with the rule target. If they already match, the run is logged as <code>unchanged</code> and Recharge is not called.</p>
+<p>If they differ, the app sends <code>PUT /subscriptions/{id}</code> with:</p>
+<ul><li><code>external_product_id: { ecommerce: &quot;&lt;shopify product id&gt;&quot; }</code></li><li><code>external_variant_id: { ecommerce: &quot;&lt;shopify variant id&gt;&quot; }</code> when a variant target exists</li><li><code>commit: true</code></li></ul>
+<p>Recharge API version header: <code>2021-11</code>.</p>
+<p><strong>Run statuses</strong> stored in <code>ProgressionRun</code></p>
+<div class="tablewrap"><table><thead><tr><th>Status</th><th>Meaning</th></tr></thead><tbody><tr><td><code>updated</code></td><td>Recharge subscription product was changed</td></tr><tr><td><code>unchanged</code></td><td>Already on the target product</td></tr><tr><td><code>skipped</code></td><td>No published config, month disabled, no matching rule, or a guard stopped it</td></tr></tbody></table></div>
+<p><strong>Worked example</strong></p>
+<div class="tablewrap"><table><thead><tr><th>Month</th><th>Sources</th><th>Target</th></tr></thead><tbody><tr><td>January</td><td>Box A, Box B</td><td>Curated January</td></tr><tr><td>February</td><td>Curated January</td><td>Curated February</td></tr><tr><td>May</td><td>Curated March</td><td>Curated May</td></tr></tbody></table></div>
+<p>The customer skipped March and April. The May charge date is in May, so the May rule runs. If the subscription is still &quot;Curated March&quot;, it matches and becomes &quot;Curated May&quot;.</p>
+<div class="diagram"><pre class="mermaid">flowchart TD
+  Start[&quot;Have a subscription and a billing date&quot;] --&gt; Month[&quot;Billing month equals UTC month of that date&quot;]
+  Month --&gt; Config{&quot;Published config exists?&quot;}
+  Config --&gt;|No| SkipCfg[&quot;Log skipped: no published config&quot;]
+  Config --&gt;|Yes| MonthOn{&quot;That month is enabled and has rules?&quot;}
+  MonthOn --&gt;|No| SkipMonth[&quot;Log skipped: month off or missing&quot;]
+  MonthOn --&gt;|Yes| Match[&quot;Walk enabled rules by priority&quot;]
+  Match --&gt; Found{&quot;A source matches the current product or variant?&quot;}
+  Found --&gt;|No| SkipRule[&quot;Log skipped: no matching rule&quot;]
+  Found --&gt;|Yes| Same{&quot;Already on the target?&quot;}
+  Same --&gt;|Yes| Unchanged[&quot;Log unchanged&quot;]
+  Same --&gt;|No| Put[&quot;PUT subscription product on Recharge&quot;]
+  Put --&gt; Updated[&quot;Log updated with from and to&quot;]</pre></div>
+<p><strong>Draft vs published</strong></p>
+<p>Live webhooks use the published config.</p>
+<p>Draft is used only when both are true:</p>
+<ul><li><code>ENABLE_PROGRESSION_TEST_TOOLS=true</code></li><li><code>ShopSettings.useDraftMappings</code> is on (the Settings test can turn this on)</li></ul>
+<p><strong>Guards</strong></p>
+<div class="tablewrap"><table><thead><tr><th>Guard</th><th>Behaviour</th></tr></thead><tbody><tr><td>5 second debounce</td><td>After this app updates a subscription, the <code>subscription/updated</code> echo that Recharge sends back is ignored for 5 seconds. Skip and unskip are never debounced.</td></tr><tr><td>Future date cap</td><td>If the live next charge is more than 450 days ahead, progression does not run. This blocks leftover bad dates from an older OOS bug.</td></tr><tr><td>Live date</td><td>Subscription webhooks always re-fetch the subscription. A stale date in the payload is logged and discarded.</td></tr></tbody></table></div>
+<p>A rule must have a target product, at least one source, and a variant whenever the level is variant. Publish refuses the whole config if any rule fails that check (<code>validateRule</code> in <code>mapping.server.js</code>).</p>
+<h2 id="11-recharge-webhook-the-full-path">11. Recharge webhook — the full path</h2>
+<p>Endpoint: <code>POST /webhooks/recharge</code> Code: <code>app/routes/webhooks.recharge.jsx</code>, then <code>app/services/recharge-webhook-queue.server.js</code>.</p>
+<p>Recharge must get HTTP 200 within about 5 seconds. The handler does not do the swap inside the HTTP request. It verifies the signature, stores a job in Mongo, returns 200, and a background worker does the work.</p>
+<div class="diagram"><pre class="mermaid">sequenceDiagram
+  participant R as Recharge
+  participant H as WebhookRoute
+  participant M as MongoJob
+  participant W as Worker
+  participant API as RechargeAPI
+  participant S as ShopifyInventory
+  participant K as Klaviyo
+
+  R-&gt;&gt;H: POST webhook plus signature
+  H-&gt;&gt;H: Check topic is one we handle
+  H-&gt;&gt;H: Verify signature with client secret
+  H-&gt;&gt;M: Insert job status pending, or ignore duplicate
+  H--&gt;&gt;R: 200 OK
+  W-&gt;&gt;M: Claim oldest pending job
+  alt charge upcoming
+    W-&gt;&gt;API: GET subscription, maybe PUT product
+    W-&gt;&gt;S: Read variant inventory
+    W-&gt;&gt;API: POST charge skip if out of stock
+    W-&gt;&gt;K: Create OOS event if a skip happened
+  else subscription created skipped unskipped updated
+    W-&gt;&gt;API: GET subscription for live next charge date
+    W-&gt;&gt;API: PUT product if a rule matches
+    W-&gt;&gt;S: OOS check on created, unskipped, and updated only
+  end
+  W-&gt;&gt;M: status done, or pending again for retry</pre></div>
+<p><strong>Topics and what each one does</strong></p>
+<div class="tablewrap"><table><thead><tr><th>Topic</th><th>Product swap</th><th>Stock skip</th></tr></thead><tbody><tr><td><code>charge/upcoming</code></td><td>Yes, using the charge scheduled date</td><td>Yes, on that charge</td></tr><tr><td><code>subscription/created</code></td><td>Yes</td><td>Yes, only if the first queued charge is within 7 days. Otherwise it waits for <code>charge/upcoming</code>.</td></tr><tr><td><code>subscription/skipped</code></td><td>Yes</td><td>No. A skip here would loop.</td></tr><tr><td><code>subscription/unskipped</code></td><td>Yes</td><td>Yes</td></tr><tr><td><code>subscription/updated</code></td><td>Yes, with the 5 second debounce</td><td>Yes</td></tr><tr><td>Anything else</td><td>Ignored with HTTP 200</td><td>Ignored</td></tr></tbody></table></div>
+<p><strong>Shop lookup</strong></p>
+<ul><li>If the request has <code>X-Shopify-Shop-Domain</code> or <code>?shop=</code>, that shop&#x27;s client secret verifies the signature.</li><li>If the shop header is missing, the app tries every saved client secret until one matches the signature.</li></ul>
+<p>A bad signature returns 401. An unknown shop returns 404.</p>
+<p><strong>Durable queue</strong></p>
+<div class="tablewrap"><table><thead><tr><th>Rule</th><th>Value</th></tr></thead><tbody><tr><td>Identity</td><td>SHA-256 of topic plus JSON body (<code>dedupeKey</code>). The same delivery is not inserted twice.</td></tr><tr><td>Order</td><td>Oldest <code>pending</code> job first</td></tr><tr><td>Concurrency</td><td>1 job at a time, unless <code>WEBHOOK_PROCESS_MAX_CONCURRENT</code> is changed</td></tr><tr><td>Crash or deploy</td><td>On boot, jobs left in <code>processing</code> with a lock older than 10 minutes go back to <code>pending</code> and run again</td></tr><tr><td>Failure</td><td>Error message is saved, the job returns to <code>pending</code>, up to 8 attempts, then <code>failed</code></td></tr><tr><td>Cleanup</td><td><code>done</code> and <code>failed</code> rows older than 30 days are deleted</td></tr></tbody></table></div>
+<p><strong>Recharge rate limit</strong></p>
+<p>Every Recharge HTTP call goes through <code>app/services/recharge-queue.server.js</code>: at most 2 at once, at least 300 ms apart. A 429 is retried up to 6 times inside <code>recharge.server.js</code>.</p>
+<h2 id="12-out-of-stock-skip-the-full-path">12. Out-of-stock skip — the full path</h2>
+<p>Code: <code>app/services/stock-skip.server.js</code>, <code>stock-skip-logic.server.js</code>, <code>shopify-inventory.server.js</code>, <code>klaviyo.server.js</code>.</p>
+<p>Master switch in code: <code>STOCK_SKIP_EXECUTION_HALTED</code> in <code>stock-skip.server.js</code>. It is <code>false</code>, so the feature is allowed to run. It still obeys the Settings switches.</p>
+<div class="tablewrap"><table><thead><tr><th>Settings</th><th>Who gets an OOS check</th></tr></thead><tbody><tr><td>Production off, test email empty</td><td>Nobody</td></tr><tr><td>Production off, test email set</td><td>Only that customer email</td></tr><tr><td>Production on</td><td>Every customer</td></tr></tbody></table></div>
+<div class="diagram"><pre class="mermaid">flowchart TD
+  Charge[&quot;Have a queued charge&quot;] --&gt; Gate{&quot;Stock skip allowed for this customer?&quot;}
+  Gate --&gt;|No| Stop[&quot;Stop. No Recharge skip.&quot;]
+  Gate --&gt;|Yes| Lines[&quot;Keep subscription lines only&quot;]
+  Lines --&gt; Inv[&quot;Shopify GraphQL: inventory for each variant&quot;]
+  Inv --&gt; Each[&quot;For each line&quot;]
+  Each --&gt; Ex{&quot;Product on the exclusion list?&quot;}
+  Ex --&gt;|Yes| ExLog[&quot;Log excluded&quot;]
+  Ex --&gt;|No| Known{&quot;Variant found in Shopify?&quot;}
+  Known --&gt;|No| Unk[&quot;Log inventory_unknown. Leave the item.&quot;]
+  Known --&gt;|Yes| OOS{&quot;Tracked, policy is not CONTINUE, available below quantity?&quot;}
+  OOS --&gt;|No| In[&quot;Treat as in stock. Do not write a row.&quot;]
+  OOS --&gt;|Yes| Bundle{&quot;This subscription id appears on more than one line?&quot;}
+  Bundle --&gt;|Yes| Prot[&quot;Log bundle_protected. Leave the order.&quot;]
+  Bundle --&gt;|No| Skip[&quot;POST /charges/id/skip with that subscription id&quot;]
+  Skip --&gt; Log[&quot;Log skipped&quot;]
+  Log --&gt; Klaviyo[&quot;One Klaviyo event for the charge&quot;]</pre></div>
+<p><strong>A line is out of stock only when all of these are true</strong></p>
+<ul><li>Shopify returned the variant (<code>found</code>).</li><li>Inventory is tracked.</li><li>Inventory policy is not <code>CONTINUE</code>. Continue-selling is treated as in stock.</li><li>Available quantity is lower than the line quantity.</li></ul>
+<p>If the Shopify lookup fails, or the variant id cannot be resolved, the app leaves the item on the charge. Unknown stock is not treated as zero.</p>
+<p><strong>Bundle protection</strong></p>
+<p>Recharge&#x27;s skip API takes a subscription id. If several products on the monthly box share one subscription id, skipping that id would remove the whole order. The app skips only when that subscription id appears on exactly one line of the charge. Shared-id lines are logged as <code>bundle_protected</code>.</p>
+<p><strong>What skip means in Recharge</strong></p>
+<p><code>POST /charges/{chargeId}/skip</code> with <code>purchase_item_ids</code> set to the subscription ids.</p>
+<p>The app does not push <code>next_charge_date</code> forward by an interval. An older version did that, and repeated charge updates moved dates years into the future. <code>charge/updated</code> and <code>charge/created</code> are not registered. <code>subscription/skipped</code> does not run OOS.</p>
+<p><strong>Klaviyo</strong></p>
+<p>After a successful Recharge skip, one event is sent per charge.</p>
+<div class="tablewrap"><table><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td>API</td><td><code>POST https://a.klaviyo.com/api/events/</code></td></tr><tr><td>Revision</td><td><code>2024-10-15</code></td></tr><tr><td>Metric name</td><td>Whatever is saved in Settings. Otherwise <code>Subscription Item Skipped OOS</code>.</td></tr><tr><td>Profile</td><td>Customer email, plus Shopify customer id as <code>external_id</code> when known</td></tr><tr><td>Unique id</td><td><code>stock-skip-{shop}-{chargeId}</code> so the same charge does not create a second event</td></tr><tr><td>Properties</td><td>Skipped items, remaining in-stock items, counts, headline, customer portal URL, charge id, scheduled date</td></tr></tbody></table></div>
+<p>The portal URL is <code>{customerPortalUrl or https://{shop}}/tools/recurring/portal/{customerHash}/</code>. The hash comes from the charge, or from <code>GET /customers/{id}</code> on Recharge.</p>
+<p>If the Recharge skip succeeded and Klaviyo failed, the <code>StockSkipRun</code> rows for those items are updated to <code>klaviyo_failed</code>. The skip in Recharge is already done.</p>
+<p><strong>Stock exclusions</strong></p>
+<p><code>/app/stock-exclusions</code> stores Shopify product ids. Those products are logged as <code>excluded</code>. They are never sent to the skip API.</p>
+<h2 id="13-code-map">13. Code map</h2>
+<div class="codeblock"><div class="codelabel">code</div><pre>app/
+  shopify.server.js                    Shopify app, OAuth, session storage
+  db.server.js                         Prisma client
+  entry.server.jsx                     HTML rendering
+  routes/
+    app.jsx                            Nav shell. Requires Shopify admin login.
+    app._index.jsx                     Dashboard
+    app.mappings._index.jsx            Month calendar and publish
+    app.mappings.$month.jsx            Rule editor for one month
+    app.settings.jsx                   Recharge, Klaviyo, stock skip, test runner
+    app.stock-exclusions.jsx           Exclusion list
+    app.analytics.jsx                  Stats, flag-gated
+    app.guide.jsx                      Staff help page
+    webhooks.recharge.jsx              Recharge webhook HTTP entry
+    webhooks.app.uninstalled.jsx       Deletes sessions on uninstall
+    api.progression-status.jsx         Poll whether a swap finished
+  services/
+    mapping.server.js                  Draft, publish, rule save and delete
+    mapping-diff.server.js             Which months differ from published
+    progression-logic.server.js        Month and rule match
+    progression.server.js              Swap orchestration and ProgressionRun logs
+    recharge.server.js                 Recharge HTTP client, webhook register, signature check
+    recharge-queue.server.js           Rate-limit gate for Recharge calls
+    recharge-webhook-queue.server.js   Mongo job queue and worker
+    webhook-job-key.server.js          Dedupe hash
+    stock-skip.server.js               OOS decision, skip, Klaviyo
+    stock-skip-logic.server.js         Bundle, inventory, and date-window rules
+    stock-skip-queue.server.js         Find the queued charge, then run OOS
+    stock-skip-exclusions.server.js    Product exclusion list
+    shopify-inventory.server.js        Admin GraphQL inventory
+    klaviyo.server.js                  Create event
+    analytics.server.js                Analytics page flag and queries
+    activity-log.server.js             Staff audit log
+  constants/months.js                  Month 1 to 12 labels
+  utils/shopify-ids.js                 GID and numeric Shopify ids
+prisma/schema.prisma                   Mongo models
+Dockerfile                             Render build and start
+shopify.app.recharge-monthly-progression.toml   Live Shopify app config</pre></div>
+<p><strong>Progression status API</strong></p>
+<p>Optional endpoint for an external page that wants to wait until a swap is logged:</p>
+<p><code>GET /api/progression-status?shop=&amp;subscriptionId=&amp;since=&amp;token=</code></p>
+<p>It returns the newest <code>ProgressionRun</code> for that subscription after <code>since</code>. If <code>PROGRESSION_STATUS_TOKEN</code> is set, <code>token</code> must match.</p>
+<h2 id="14-what-to-watch-in-production">14. What to watch in production</h2>
+<p><strong>Render logs.</strong> Search these prefixes:</p>
+<div class="tablewrap"><table><thead><tr><th>Prefix</th><th>Meaning</th></tr></thead><tbody><tr><td><code>[WEBHOOK] accepted</code></td><td>Recharge webhook stored and HTTP 200 sent</td></tr><tr><td><code>[WEBHOOK] job done</code></td><td>Worker finished</td></tr><tr><td><code>[WEBHOOK] job failed permanently</code></td><td>Worker gave up after 8 tries</td></tr><tr><td><code>[SWAP] charge/upcoming done</code></td><td>Swap pass finished, with counts of swapped, skipped, and unchanged</td></tr><tr><td><code>[SWAP] subscription webhook done</code></td><td>Same, for subscription topics</td></tr><tr><td><code>[OOS] processed</code></td><td>Stock check finished</td></tr><tr><td><code>[OOS] Recharge skip succeeded</code></td><td>The skip call worked</td></tr><tr><td><code>[OOS] Recharge skip failed</code></td><td>The skip call failed</td></tr><tr><td><code>Recharge webhook unauthorized</code></td><td>Client secret does not match the signature</td></tr></tbody></table></div>
+<p><strong>Mongo collections</strong></p>
+<div class="tablewrap"><table><thead><tr><th>Question</th><th>Collection</th></tr></thead><tbody><tr><td>Did the product change?</td><td><code>ProgressionRun</code> (<code>status</code>, <code>message</code>, from and to fields)</td></tr><tr><td>Why was an item skipped or left alone?</td><td><code>StockSkipRun</code></td></tr><tr><td>Is a webhook stuck?</td><td><code>RechargeWebhookJob</code> where <code>status</code> is <code>pending</code>, <code>processing</code>, or <code>failed</code></td></tr><tr><td>Did staff publish?</td><td><code>ShopSettings.publishedVersion</code> and <code>ActivityLog</code> action <code>config.published</code></td></tr></tbody></table></div>
+<p><strong>Operating rules</strong></p>
+<ul><li>Publish mappings after editing. Draft rules do not affect customers while test mode is off.</li><li>Keep <code>ENABLE_PROGRESSION_TEST_TOOLS</code> off on the live service unless someone is deliberately running a test. The test calls the real Recharge update.</li><li>Turn stock-skip production on after a test email has been proven.</li><li>Add products that must never be touched to stock exclusions. The bundle guard already blocks a subscription id that covers more than one line.</li><li>Leave <code>charge/updated</code> and <code>charge/created</code> unregistered on the Recharge token. The app does not handle them, and they were part of the old date-push loop.</li></ul>
+<h2 id="15-local-development">15. Local development</h2>
+<div class="codeblock"><div class="codelabel">bash</div><pre>cd recharge-monthly-progression
+npm install
+npm run setup
+shopify app dev</pre></div>
+<p><code>shopify.web.toml</code> runs <code>prisma generate</code> and <code>prisma db push</code> before the dev server (<code>predev</code>).</p>
+<p><code>shopify app dev</code> uses the Shopify CLI tunnel for local OAuth. Live store webhooks point at Render, not at a developer laptop. A production webhook hits Render.</p>
+<p>Node version required by <code>package.json</code>: <code>&gt;=20.19 &lt;22</code> or <code>&gt;=22.12</code>. The Docker image uses Node 20.</p>
+<h2 id="16-short-version">16. Short version</h2>
+<ol><li>The app runs on Render at <code>https://shopfishnook-rc.onrender.com</code>.</li><li>The code is on GitHub in <code>FishNook-Ltd/recharge-monthly-progression</code>, branch <code>main</code>. A push to <code>main</code> is what Render builds.</li><li>Settings, rules, and logs are in MongoDB database <code>jarad-recharge-db</code>.</li><li>Staff connect Recharge once in Settings. The app registers five webhooks to itself.</li><li>Staff build monthly rules and publish them. Until publish, customers stay on their current product.</li><li>When Recharge says a charge is upcoming, or a subscription is created, skipped, unskipped, or updated, the app picks the calendar month of the next charge and swaps the product if a published rule matches.</li><li>On the same upcoming charge, and on create, unskip, and update, the app checks Shopify inventory. A truly out-of-stock single-line item is skipped in Recharge, then Klaviyo gets one event so the email flow can run.</li><li>Products on the exclusion list are never auto-skipped. A subscription id that covers more than one line is never auto-skipped, because that would cancel the whole box.</li></ol>
+    </article>
+  </main>
+</div>
+
+<script type="module">
+  import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+  mermaid.initialize({
+    startOnLoad: false,
+    securityLevel: "strict",
+    theme: "base",
+    themeVariables: {
+      primaryColor: "#e7f1f4",
+      primaryTextColor: "#1c1917",
+      primaryBorderColor: "#0f3d4c",
+      lineColor: "#1d5c6e",
+      secondaryColor: "#f7f4ee",
+      tertiaryColor: "#fffdf9",
+      fontFamily: "Segoe UI, Helvetica Neue, sans-serif"
+    }
+  });
+  await mermaid.run({ querySelector: ".mermaid" });
+</script>
+
+</body>
+</html>
